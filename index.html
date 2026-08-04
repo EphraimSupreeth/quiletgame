@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Kids</title>
+    <meta name="description" content="A bright, kid-friendly quiz website with quiz creation and play features." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon">🎈</span>
+          <div>
+            <strong>Quiz Kids</strong>
+            <small>Bright quizzes for curious minds</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <nav class="nav-group">
+            <button class="nav-btn active" data-view="home">🏠 Home</button>
+            <button class="nav-btn" data-view="create">✨ Create</button>
+            <button class="nav-btn" data-view="library">🗂️ Library</button>
+            <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+          </nav>
+          <div class="user-actions">
+            <div id="userBadge" class="user-badge"></div>
+            <button id="logoutBtn" class="secondary-btn">🔓 Sign out</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="authView" class="view active">
+          <div class="auth-card panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Welcome back</p>
+                <h2 id="authTitle">Sign in to continue</h2>
+              </div>
+              <button id="toggleAuthBtn" class="text-btn">Create account</button>
+            </div>
+
+            <form id="signinForm" class="stacked-form auth-form">
+              <label>
+                Email
+                <input id="signinEmail" type="email" placeholder="kid@example.com" required />
+              </label>
+              <label>
+                Password
+                <input id="signinPassword" type="password" placeholder="Your secret code" required />
+              </label>
+              <button type="submit" class="primary-btn">Sign in</button>
+            </form>
+
+            <form id="signupForm" class="stacked-form auth-form hidden">
+              <label>
+                Display name
+                <input id="signupName" placeholder="Mina the Explorer" required />
+              </label>
+              <label>
+                Email
+                <input id="signupEmail" type="email" placeholder="kid@example.com" required />
+              </label>
+              <label>
+                Password
+                <input id="signupPassword" type="password" placeholder="Choose a password" required />
+              </label>
+              <button type="submit" class="primary-btn">Create account</button>
+            </form>
+
+            <p id="authMessage" class="auth-message">Pick a fun name and start learning.</p>
+          </div>
+        </section>
+
+        <section id="homeView" class="view">
+          <div class="hero-card">
+            <div>
+              <p class="eyebrow">Kid-safe • colorful • phone friendly</p>
+              <h1>Welcome, <span id="heroName">Explorer</span>!</h1>
+              <p class="hero-copy">
+                Make fun quizzes, play with friends, and turn every lesson into a happy challenge.
+              </p>
+              <div class="hero-buttons">
+                <button class="primary-btn" data-view="create">Create a quiz</button>
+                <button class="secondary-btn" data-view="library">Play now</button>
+              </div>
+            </div>
+            <div class="hero-art">🎉📚🌈</div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <strong id="quizCount">0</strong>
+              <span>Quizzes ready</span>
+            </article>
+            <article class="stat-card">
+              <strong id="gameCount">0</strong>
+              <span>Games played</span>
+            </article>
+            <article class="stat-card">
+              <strong id="kidModeBadge">On</strong>
+              <span>Kid-safe mode</span>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Featured quizzes</h2>
+              <button class="text-btn" data-view="library">See all</button>
+            </div>
+            <div id="homePreview" class="card-grid"></div>
+          </div>
+        </section>
+
+        <section id="createView" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Create a new quiz</h2>
+              <p>Build bright questions with fun answer choices.</p>
+            </div>
+            <form id="quizForm" class="stacked-form">
+              <div class="field-row">
+                <label>
+                  Quiz title
+                  <input id="quizTitle" name="title" placeholder="Rainy Day Science" required />
+                </label>
+                <label>
+                  Subject
+                  <input id="quizSubject" name="subject" placeholder="Science" required />
+                </label>
+              </div>
+              <label>
+                Welcome message
+                <textarea id="quizDescription" name="description" rows="3" placeholder="A friendly intro for your players"></textarea>
+              </label>
+
+              <div id="questionFields" class="question-list"></div>
+
+              <div class="form-actions">
+                <button type="button" id="addQuestionBtn" class="secondary-btn">＋ Add another question</button>
+                <button type="submit" class="primary-btn">✨ Save quiz</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Quiz library</h2>
+              <button class="primary-btn" data-view="create">＋ New quiz</button>
+            </div>
+            <div id="quizList" class="card-grid"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Settings</h2>
+              <p>Rename your profile and make the site feel just right.</p>
+            </div>
+            <form id="settingsForm" class="stacked-form">
+              <label>
+                Player name
+                <input id="profileNameInput" name="profileName" placeholder="Your name" />
+              </label>
+              <label>
+                Theme
+                <select id="themeSelect" name="theme">
+                  <option value="sunset">Sunset</option>
+                  <option value="ocean">Ocean</option>
+                  <option value="rainbow">Rainbow</option>
+                  <option value="candy">Candy</option>
+                  <option value="forest">Forest</option>
+                  <option value="galaxy">Galaxy</option>
+                </select>
+              </label>
+              <label class="check-row">
+                <input id="kidModeInput" name="kidMode" type="checkbox" />
+                <span>Kid-safe mode with friendly wording</span>
+              </label>
+              <label class="check-row">
+                <input id="soundInput" name="soundEffects" type="checkbox" />
+                <span>Cheerful sound effects</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="primary-btn">Save preferences</button>
+                <button type="button" id="deleteAccountBtn" class="tiny-btn">🗑️ Delete account</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="playView" class="view">
+          <div class="panel">
+            <div id="playContent" class="play-card"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
